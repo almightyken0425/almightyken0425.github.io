@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const htmlPath = path.resolve(__dirname, 'index.html');
-const outPath  = path.resolve(__dirname, 'ken_chio_resume.pdf');
+const outPath  = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname, 'ken_chio_resume.pdf');
 
 (async () => {
   console.log('🚀 啟動 Chromium...');
@@ -17,6 +17,16 @@ const outPath  = path.resolve(__dirname, 'ken_chio_resume.pdf');
   // 等待字體、圖片全部載入
   console.log('📄 載入頁面...');
   await page.goto(`file://${htmlPath}`, { waitUntil: 'networkidle0', timeout: 30000 });
+
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(Array.from(document.images)
+      .filter(image => image.getAttribute('src'))
+      .map(async image => {
+        image.loading = 'eager';
+        await image.decode();
+      }));
+  });
 
   // 讓 Google Fonts 有時間套用（本機字體可能需要）
   await new Promise(r => setTimeout(r, 1500));
