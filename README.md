@@ -6,7 +6,7 @@ Personal portfolio website showcasing product management expertise, projects, an
 
 ## About
 
-This website serves as a professional portfolio for Ken Chio, Product Team Leader with 8+ years of experience in iGaming and SaaS platforms.
+This website serves as a professional portfolio for Ken Chio, Product Manager with 11+ years of experience across project engineering and software product management, including iGaming and SaaS platforms.
 
 ## Features
 
@@ -44,7 +44,27 @@ Clean, professional, and content-focused design that emphasizes:
 
 ## Local Development
 
-Simply open `index.html` in a web browser to preview locally.
+From this repository root, start a local preview:
+
+```bash
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+Open <http://127.0.0.1:4173/>. Serve only this repository, never the parent workspace.
+`index.html` stays at this Git root. The local folder name does not change the public URL.
+
+## Content Boundary
+
+This public repository contains the general CV, portfolio and approved public assets.
+Candidate master records, employer-specific CVs and application history belong to the separate private Git.
+OpenNet's tailored page and PDF have been removed from this candidate. The live site changes only after publication.
+Removing the files does not erase earlier public Git history.
+
+PDF export uses Node.js and Puppeteer. An optional output path preserves the current downloadable PDF during validation:
+
+```bash
+node export-pdf.mjs /tmp/general-cv-check.pdf
+```
 
 ## Deployment
 

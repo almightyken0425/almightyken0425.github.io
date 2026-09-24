@@ -14,7 +14,7 @@
 - 從 repo 根目錄啟動
 
 ```bash
-python3 -m http.server 4173
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
 - 驗證位置如下
@@ -40,3 +40,6 @@ http://localhost:4173
 - GitHub Pages 負責發布
 - `main` 更新會觸發發布
 - 未授權不得推送 `main`
+- 此 Git 只放已選定公開的網站內容與素材
+- 母體、客製 CV 與投遞紀錄留在同層私人 Git
+- 本機預覽只以此 Git 為服務根目錄
