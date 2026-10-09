@@ -1,3 +1,65 @@
+// Keep English readable without JavaScript and pair each translation with its source.
+(() => {
+    const switcher = document.querySelector('.language-switcher');
+    if (!switcher) return;
+
+    const storageKey = 'portfolio-language';
+    const buttons = switcher.querySelectorAll('[data-language]');
+    const translations = [];
+
+    document.querySelectorAll('[data-zh]').forEach(element => {
+        translations.push({ element, english: element.textContent, chinese: element.dataset.zh });
+    });
+
+    ['content', 'alt', 'aria-label'].forEach(attribute => {
+        document.querySelectorAll(`[data-zh-${attribute}]`).forEach(element => {
+            translations.push({
+                element,
+                attribute,
+                english: element.getAttribute(attribute),
+                chinese: element.getAttribute(`data-zh-${attribute}`)
+            });
+        });
+    });
+
+    const setLanguage = language => {
+        const isChinese = language === 'zh-Hant';
+        document.documentElement.lang = language;
+        translations.forEach(({ element, attribute, english, chinese }) => {
+            const value = isChinese ? chinese : english;
+            if (attribute) {
+                element.setAttribute(attribute, value);
+            } else {
+                element.textContent = value;
+            }
+        });
+        buttons.forEach(button => {
+            button.setAttribute('aria-pressed', String(button.dataset.language === language));
+        });
+    };
+
+    let language = 'en';
+    try {
+        if (localStorage.getItem(storageKey) === 'zh-Hant') language = 'zh-Hant';
+    } catch {
+        // Language switching remains available when browser storage is blocked.
+    }
+    setLanguage(language);
+    switcher.hidden = false;
+
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const language = button.dataset.language;
+            setLanguage(language);
+            try {
+                localStorage.setItem(storageKey, language);
+            } catch {
+                // Keep the current selection for this visit without persistence.
+            }
+        });
+    });
+})();
+
 // Simple smooth scroll (no fancy effects)
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -21,17 +83,13 @@ window.addEventListener('scroll', () => {
     
     sections.forEach(section => {
         const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
         if (window.pageYOffset >= sectionTop - 100) {
             current = section.getAttribute('id');
         }
     });
     
     navLinks.forEach(link => {
-        link.style.color = '#ecf0f1';
-        if (link.getAttribute('href') === `#${current}`) {
-            link.style.color = '#3498db';
-        }
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
     });
 });
 
