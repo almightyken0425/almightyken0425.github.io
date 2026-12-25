@@ -38,13 +38,31 @@ body {
     padding: 36px 0 28px;
 }
 
-/* Language controls remain separate from the contact row at every width. */
+/* Resume actions stay separate from the contact row. */
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.resume-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #1e3a8a;
+    text-underline-offset: 3px;
+}
+
 .language-switcher {
     display: flex;
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 18px;
 }
 
 .language-switcher[hidden] {
@@ -738,7 +756,7 @@ body {
 /* Print / PDF Export    */
 /* ===================== */
 @media print {
-    .language-switcher,
+    .resume-actions,
     .nav,
     .footer {
         display: none !important;
@@ -815,6 +833,7 @@ body {
 
     .section h2,
     .edu-block h2 {
+        break-after: avoid-page;
         margin-bottom: 12px;
         padding-bottom: 6px;
     }

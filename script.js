@@ -11,7 +11,7 @@
         translations.push({ element, english: element.textContent, chinese: element.dataset.zh });
     });
 
-    ['content', 'alt', 'aria-label'].forEach(attribute => {
+    ['content', 'alt', 'aria-label', 'href'].forEach(attribute => {
         document.querySelectorAll(`[data-zh-${attribute}]`).forEach(element => {
             translations.push({
                 element,
